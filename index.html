@@ -2,504 +2,273 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pause — 3画面</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Pause</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   :root {
-    --bg:        #FAFAFA;
-    --surface:   #F8F6FF;
-    --surface2:  #F0EAFF;
-    --border:    #E4DEFF;
-    --text:      #1A1730;
-    --text-2:    #6B6890;
-    --text-3:    #AAA8C0;
-
-    --mint:      #1A8060;
-    --mint-bg:   #C8EEE0;
-    --mint-text: #3A9E78;
-
-    --peach:     #D05030;
-    --peach-bg:  #FFD8C8;
-    --peach-text:#C87850;
-
-    --lavender:  #A899FF;
-    --lav-bg:    #F2EEFF;
-    --lav-text:  #7060C8;
-
-    --sky:       #7AD4FF;
-    --sky-bg:    #EEF8FF;
-    --sky-text:  #4090B8;
-
-    --yellow:    #F0D060;
-    --yel-bg:    #FFFBE8;
-    --yel-text:  #B09030;
-
-    --radius:    8px;
-    --radius-lg: 14px;
-    --font:      'DM Sans', sans-serif;
-    --mono:      'DM Mono', monospace;
+    --bg: #FAFAFA; --surface: #F8F6FF; --surface2: #F0EAFF;
+    --border: #E4DEFF; --text: #1A1730; --text-2: #6B6890; --text-3: #AAA8C0;
+    --mint: #1A8060; --mint-bg: #C8EEE0; --mint-text: #3A9E78;
+    --peach: #D05030; --peach-bg: #FFD8C8; --peach-text: #C87850;
+    --lavender: #A899FF; --lav-bg: #F2EEFF; --lav-text: #7060C8;
+    --sky: #7AD4FF; --sky-bg: #EEF8FF; --sky-text: #4090B8;
+    --yellow: #F0D060; --yel-bg: #FFFBE8; --yel-text: #B09030;
+    --radius: 8px; --radius-lg: 14px;
+    --font: 'DM Sans', sans-serif; --mono: 'DM Mono', monospace;
   }
-
   html, body {
     font-family: var(--font);
-    background: #F0EEFF;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    min-height: 100vh;
-    padding: 24px 0;
+    background: #E8E2FF;
+    display: flex; justify-content: center; align-items: flex-start;
+    min-height: 100vh; padding: 32px 16px;
   }
-
   .phone {
-    width: 375px;
-    min-height: 812px;
-    background: var(--bg);
-    border-radius: 36px;
-    overflow: hidden;
-    box-shadow: 0 24px 60px rgba(80,60,180,0.15), 0 0 0 1px #DDD8FF;
-    display: flex;
-    flex-direction: column;
+    width: 375px; min-height: 812px; background: var(--bg);
+    border-radius: 36px; overflow: hidden;
+    box-shadow: 0 24px 60px rgba(80,60,180,0.18), 0 0 0 1px #DDD8FF;
+    display: flex; flex-direction: column;
   }
-
   .status-bar {
-    padding: 14px 24px 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    padding: 14px 24px 10px; display: flex;
+    justify-content: space-between; align-items: center; flex-shrink: 0;
   }
   .status-time { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--text); }
-
-  /* Pages */
   .page { display: none; flex: 1; flex-direction: column; overflow-y: auto; scrollbar-width: none; }
   .page::-webkit-scrollbar { display: none; }
   .page.active { display: flex; }
-
-  /* Section divider */
   .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+  .eyebrow { font-size: 10px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); font-family: var(--mono); margin-bottom: 10px; }
 
-  /* Labels */
-  .eyebrow {
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text-3);
-    font-family: var(--mono);
-    margin-bottom: 10px;
-  }
-
-  /* ━━━ HOME ━━━ */
+  /* HOME */
   .home-header { padding: 16px 24px 20px; }
   .greeting { font-size: 23px; font-weight: 500; color: var(--text); line-height: 1.35; }
   .greeting em { color: var(--text-2); font-style: normal; font-weight: 300; }
-
-  /* Stat cards */
-  .stat-row { display: flex; gap: 10px; padding: 0 24px 20px; }
-  .stat-card {
-    flex: 1;
-    border-radius: var(--radius-lg);
-    padding: 14px;
-  }
-  .stat-card.mint  { background: var(--mint-bg); }
+  .stat-card { border-radius: var(--radius-lg); padding: 14px; }
+  .stat-card.mint { background: var(--mint-bg); }
   .stat-card.peach { background: var(--peach-bg); }
   .stat-label { font-size: 11px; margin-bottom: 8px; }
-  .stat-card.mint  .stat-label { color: #A899FF; }
+  .stat-card.mint .stat-label { color: #A899FF; }
   .stat-card.peach .stat-label { color: var(--peach-text); }
   .stat-value { font-family: var(--mono); font-size: 22px; font-weight: 500; }
-  .stat-card.mint .stat-value { font-size: 32px; }
-  .stat-card.mint  .stat-value { color: var(--mint); }
+  .stat-card.mint .stat-value { color: var(--mint); }
   .stat-card.peach .stat-value { color: var(--peach); }
-
-  /* Goal */
-  .goal-section { padding: 0 24px 20px; }
-  .goal-card {
-    background: var(--lav-bg);
-    border-radius: var(--radius-lg);
-    padding: 14px 16px;
-  }
+  .goal-card { background: var(--lav-bg); border-radius: var(--radius-lg); padding: 14px 16px; }
   .goal-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
   .goal-emoji { font-size: 24px; }
   .goal-name { font-size: 14px; font-weight: 500; color: var(--lavender); }
   .goal-sub { font-size: 12px; color: var(--lav-text); margin-top: 2px; }
   .goal-pct { font-family: var(--mono); font-size: 14px; font-weight: 500; color: var(--lavender); margin-left: auto; }
-  .progress-track { height: 5px; background: #2A2640; border-radius: 99px; overflow: hidden; }
-  .progress-fill  { height: 5px; background: #A899FF; border-radius: 99px; width: 42%; }
-
-  /* CTA */
-  .cta-section { padding: 0 24px 20px; }
+  .progress-track { height: 5px; background: #DDD8FF; border-radius: 99px; overflow: hidden; }
+  .progress-fill { height: 5px; background: #A899FF; border-radius: 99px; transition: width 0.6s ease; }
   .cta-btn {
-    width: 100%;
-    background: #8B7FE8;
-    color: #FFFFFF;
-    border: none;
-    border-radius: var(--radius-lg);
-    padding: 15px;
-    font-family: var(--font);
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
+    width: 100%; background: #8B7FE8; color: #fff; border: none;
+    border-radius: var(--radius-lg); padding: 15px;
+    font-family: var(--font); font-size: 14px; font-weight: 500;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
     transition: opacity 0.15s;
   }
   .cta-btn:hover { opacity: 0.88; }
-
-  /* Recent log */
-  .log-section { padding: 0 24px 24px; }
   .log-item { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--border); }
   .log-item:last-child { border-bottom: none; }
-  .log-pip { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-  .log-pip.win { background: var(--mint-text); }
-  .log-pip.buy { background: var(--mint-text); }
+  .log-pip { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--mint-text); }
   .log-text { flex: 1; }
   .log-name { font-size: 13px; color: var(--text); }
   .log-date { font-size: 11px; color: var(--text-3); margin-top: 2px; }
-  .log-amt { font-family: var(--mono); font-size: 13px; font-weight: 500; }
-  .log-amt.plus { color: var(--mint-text); }
-  .log-amt.minus { color: var(--text-3); }
+  .log-amt { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--mint-text); }
 
-  /* ━━━ REGISTER ━━━ */
-  .reg-header { padding: 16px 24px 18px; }
+  /* REGISTER */
   .page-title { font-size: 22px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
   .page-sub { font-size: 13px; color: var(--text-2); line-height: 1.6; }
-
-  .form-block { padding: 0 24px 18px; }
   .field { margin-bottom: 16px; }
   .field:last-child { margin-bottom: 0; }
   .field-label { font-size: 11px; color: var(--text-3); letter-spacing: 0.08em; text-transform: uppercase; font-family: var(--mono); margin-bottom: 8px; }
   .field input {
-    width: 100%;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 11px 14px;
-    font-family: var(--font);
-    font-size: 14px;
-    color: var(--text);
-    outline: none;
-    transition: border-color 0.15s;
+    width: 100%; background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 11px 14px;
+    font-family: var(--font); font-size: 14px; color: var(--text);
+    outline: none; transition: border-color 0.15s;
   }
   .field input:focus { border-color: var(--lav-text); }
   .field input::placeholder { color: var(--text-3); }
-
   .timer-grid { display: flex; gap: 8px; }
   .timer-opt {
-    flex: 1;
-    padding: 10px 8px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    font-family: var(--font);
-    font-size: 12px;
-    color: var(--text-2);
-    cursor: pointer;
-    text-align: center;
-    transition: all 0.15s;
+    flex: 1; padding: 10px 8px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); font-family: var(--font); font-size: 12px;
+    color: var(--text-2); cursor: pointer; text-align: center; transition: all 0.15s;
   }
-  .timer-opt.sel {
-    background: var(--lav-bg);
-    border-color: var(--lav-text);
-    color: var(--lavender);
-    font-weight: 500;
-  }
-
-  /* Check */
-  .check-block { padding: 0 24px 18px; }
+  .timer-opt.sel { background: var(--lav-bg); border-color: var(--lav-text); color: var(--lavender); font-weight: 500; }
   .check-item { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); cursor: pointer; }
   .check-item:last-child { border-bottom: none; }
-  .check-box {
-    width: 18px; height: 18px;
-    border: 1.5px solid var(--border);
-    border-radius: 4px;
-    flex-shrink: 0;
-    margin-top: 1px;
-    display: flex; align-items: center; justify-content: center;
-    transition: all 0.15s;
-    position: relative;
-  }
+  .check-box { width: 18px; height: 18px; border: 1.5px solid var(--border); border-radius: 4px; flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
   .check-box.checked { background: var(--sky); border-color: var(--sky); }
   .check-box.checked::after { content: '✓'; color: #0A1A24; font-size: 11px; font-weight: 700; }
   .check-q { font-size: 13px; color: var(--text-2); line-height: 1.55; }
-
-  /* Emotion tag */
-  .emotion-block { padding: 0 24px 18px; }
   .emotion-row { display: flex; flex-wrap: wrap; gap: 8px; }
-  .emotion-tag {
-    padding: 7px 13px;
-    border-radius: 99px;
-    font-size: 12px;
-    cursor: pointer;
-    border: 1.5px solid transparent;
-    transition: all 0.15s;
-  }
+  .emotion-tag { padding: 7px 13px; border-radius: 99px; font-size: 12px; cursor: pointer; border: 1.5px solid transparent; transition: all 0.15s; }
   .emotion-tag.peach { background: var(--peach-bg); color: var(--peach-text); }
   .emotion-tag.sky   { background: var(--sky-bg);   color: var(--sky-text); }
   .emotion-tag.yel   { background: var(--yel-bg);   color: var(--yel-text); }
   .emotion-tag.mint  { background: var(--mint-bg);  color: var(--mint-text); }
   .emotion-tag.lav   { background: var(--lav-bg);   color: var(--lav-text); }
   .emotion-tag.active { border-color: currentColor; }
-
-  .submit-section { padding: 0 24px 24px; }
   .submit-btn {
-    width: 100%;
-    background: #8B7FE8;
-    color: #FFFFFF;
-    border: none;
-    border-radius: var(--radius-lg);
-    padding: 15px;
-    font-family: var(--font);
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: opacity 0.15s;
+    width: 100%; background: #8B7FE8; color: #fff; border: none;
+    border-radius: var(--radius-lg); padding: 15px;
+    font-family: var(--font); font-size: 14px; font-weight: 500; cursor: pointer; transition: opacity 0.15s;
   }
   .submit-btn:hover { opacity: 0.88; }
+  .err-msg { font-size: 12px; color: #C04040; margin-bottom: 12px; display: none; padding: 0 24px; }
 
-  /* ━━━ WAITING ━━━ */
-  .wait-header { padding: 16px 24px 18px; }
-  .wait-item-block { padding: 0 24px 20px; }
-  .wait-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--peach-bg);
-    color: var(--peach-text);
-    border-radius: 99px;
-    padding: 5px 12px;
-    font-size: 11px;
-    font-weight: 500;
-    margin-bottom: 10px;
-  }
+  /* WAITING */
+  .wait-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--peach-bg); color: var(--peach-text); border-radius: 99px; padding: 5px 12px; font-size: 11px; font-weight: 500; margin-bottom: 10px; }
   .wait-item-name { font-size: 24px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
   .wait-item-price { font-family: var(--mono); font-size: 16px; color: var(--text-2); }
-
-  .timer-block { padding: 0 24px 20px; }
-  .timer-card {
-    background: var(--lav-bg);
-    border-radius: var(--radius-lg);
-    padding: 20px;
-    text-align: center;
-  }
+  .timer-card { background: var(--lav-bg); border-radius: var(--radius-lg); padding: 20px; text-align: center; }
   .timer-label { font-size: 11px; color: var(--lav-text); letter-spacing: 0.1em; text-transform: uppercase; font-family: var(--mono); margin-bottom: 10px; }
   .timer-display { font-family: var(--mono); font-size: 44px; font-weight: 400; color: var(--lavender); letter-spacing: -0.02em; }
   .timer-sub { font-size: 12px; color: var(--lav-text); margin-top: 8px; }
-
-  .nudge-block {
-    margin: 0 24px 20px;
-    background: var(--mint-bg);
-    border-radius: var(--radius-lg);
-    padding: 14px 16px;
-  }
+  .nudge-block { background: var(--mint-bg); border-radius: var(--radius-lg); padding: 14px 16px; }
   .nudge-label { font-size: 11px; color: var(--mint-text); font-family: var(--mono); letter-spacing: 0.06em; margin-bottom: 8px; }
   .nudge-text { font-size: 13px; color: var(--text-2); line-height: 1.65; }
   .nudge-text strong { color: var(--mint); font-weight: 500; }
-
-  .action-section { padding: 0 24px 24px; display: flex; gap: 10px; }
-  .btn-ghost {
-    flex: 1; padding: 13px;
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    font-family: var(--font); font-size: 13px; color: var(--text-2);
-    cursor: pointer; transition: background 0.15s;
-  }
+  .btn-ghost { flex: 1; padding: 13px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); font-family: var(--font); font-size: 13px; color: var(--text-2); cursor: pointer; transition: background 0.15s; }
   .btn-ghost:hover { background: var(--surface2); }
-  .btn-solid {
-    flex: 1; padding: 13px;
-    background: #8B7FE8; border: none;
-    border-radius: var(--radius-lg);
-    font-family: var(--font); font-size: 13px; font-weight: 500; color: #FFFFFF;
-    cursor: pointer; transition: opacity 0.15s;
-  }
+  .btn-solid { flex: 1; padding: 13px; background: #8B7FE8; border: none; border-radius: var(--radius-lg); font-family: var(--font); font-size: 13px; font-weight: 500; color: #fff; cursor: pointer; transition: opacity 0.15s; }
   .btn-solid:hover { opacity: 0.88; }
 
-  /* Tab bar */
-  .tab-bar {
-    display: flex;
-    border-top: 1px solid var(--border);
-    background: var(--bg);
-    padding: 10px 0 18px;
-  }
-  .tab {
-    flex: 1; text-align: center;
-    font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase;
-    color: var(--text-3); cursor: pointer; padding: 6px 0;
-    transition: color 0.15s;
-    font-family: var(--mono);
-  }
+  /* empty waiting */
+  .wait-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 24px; text-align: center; gap: 12px; }
+  .wait-empty-icon { font-size: 48px; }
+  .wait-empty-title { font-size: 16px; font-weight: 500; color: var(--text-2); }
+  .wait-empty-sub { font-size: 13px; color: var(--text-3); line-height: 1.6; }
+
+  /* TAB BAR */
+  .tab-bar { display: flex; border-top: 1px solid var(--border); background: var(--bg); padding: 10px 0 18px; flex-shrink: 0; }
+  .tab { flex: 1; text-align: center; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); cursor: pointer; padding: 6px 0; transition: color 0.15s; font-family: var(--mono); }
   .tab.active { color: var(--text); }
-  .tab-dot {
-    width: 6px; height: 6px; border-radius: 50%;
-    margin: 0 auto 5px;
-    background: transparent;
-    transition: background 0.15s;
-  }
+  .tab-dot { width: 6px; height: 6px; border-radius: 50%; margin: 0 auto 5px; background: transparent; transition: background 0.15s; }
   .tab.active .tab-dot { background: #A899FF; }
 
-
-  html, body {
-    font-family: var(--font);
-    background: #E8E2FF;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    min-height: 100vh;
-    padding: 32px 24px;
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 120px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--text); color: var(--bg); padding: 10px 20px; border-radius: 99px;
+    font-size: 13px; font-weight: 500; opacity: 0; transition: all 0.3s; pointer-events: none; white-space: nowrap;
   }
-
-  .phones-wrapper {
-    display: flex;
-    gap: 28px;
-    align-items: flex-start;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-
-  .phone-col {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .phone-label {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #8878C0;
-  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
+<div class="phone">
+  <div class="status-bar">
+    <span class="status-time" id="clock">9:41</span>
+    <span style="font-family:var(--mono);font-size:11px;color:var(--text-3);letter-spacing:0.15em">PAUSE</span>
+    <span style="font-family:var(--mono);font-size:12px;color:var(--text-2)">●●●</span>
+  </div>
 
-<div class="phones-wrapper">
-
-  <div class="phone-col">
-    <div class="phone-label">ホーム</div>
-    <div class="phone">
-    <div class="status-bar">
-      <span class="status-time">9:41</span>
-      <span style="font-family:var(--mono);font-size:11px;color:var(--text-3);letter-spacing:0.15em">PAUSE</span>
-      <span style="font-family:var(--mono);font-size:12px;color:var(--text-2)">●●●</span>
-    </div>
-    <div class="page" style="display:flex;" id="page-home">
-
+  <!-- ━━━ HOME ━━━ -->
+  <div class="page active" id="page-home">
     <div class="home-header">
       <div class="greeting">おはよう、<br><em>田中さん。</em></div>
     </div>
 
-    <div style="padding: 0 24px 12px;">
-      <div class="stat-card mint" style="padding: 20px 20px 18px;">
-        <div class="stat-label" style="font-size:12px;margin-bottom:10px;">今月の我慢できた金額</div>
-        <div class="stat-value" style="font-size:22px;line-height:1;">¥18,400</div>
+    <div style="padding:0 24px 12px">
+      <div class="stat-card mint" style="padding:20px 20px 18px">
+        <div class="stat-label" style="font-size:12px;margin-bottom:10px">今月の我慢できた金額</div>
+        <div class="stat-value" id="total-saved">¥18,400</div>
       </div>
     </div>
-    <div style="padding: 0 24px 20px;">
-      <div class="stat-card peach" style="padding: 12px 14px;">
+    <div style="padding:0 24px 20px">
+      <div class="stat-card peach" style="padding:12px 14px">
         <div class="stat-label">待機中</div>
-        <div class="stat-value">2件</div>
+        <div class="stat-value" id="waiting-count">0件</div>
       </div>
     </div>
 
-    <div class="goal-section">
+    <div style="padding:0 24px 20px">
       <div class="eyebrow">目標</div>
       <div class="goal-card">
         <div class="goal-row">
           <div class="goal-emoji">🎧</div>
           <div>
             <div class="goal-name">ワイヤレスイヤホン</div>
-            <div class="goal-sub">¥14,700 / ¥35,000</div>
+            <div class="goal-sub" id="goal-sub">¥18,400 / ¥35,000</div>
           </div>
-          <div class="goal-pct">42%</div>
+          <div class="goal-pct" id="goal-pct">53%</div>
         </div>
-        <div class="progress-track"><div class="progress-fill"></div></div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:53%"></div></div>
       </div>
     </div>
 
-    <div class="cta-section">
+    <div style="padding:0 24px 20px">
       <button class="cta-btn" onclick="showPage('page-pause')">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
         買いたいものを登録する
       </button>
     </div>
 
-    <div class="log-section">
+    <div style="padding:0 24px 24px">
       <div class="eyebrow">我慢の記録 ✨</div>
-      <div class="log-item">
-        <div class="log-pip win"></div>
-        <div class="log-text">
-          <div class="log-name">服（¥4,200）を我慢した</div>
-          <div class="log-date">昨日 · 24時間後に気づいた</div>
+      <div id="log-list">
+        <div class="log-item">
+          <div class="log-pip"></div>
+          <div class="log-text">
+            <div class="log-name">服（¥4,200）を我慢した</div>
+            <div class="log-date">昨日 · 24時間後に気づいた</div>
+          </div>
+          <div class="log-amt">+¥4,200</div>
         </div>
-        <div class="log-amt plus">+¥4,200</div>
-      </div>
-
-      <div class="log-item">
-        <div class="log-pip win"></div>
-        <div class="log-text">
-          <div class="log-name">マンガ5冊（¥3,200）を我慢</div>
-          <div class="log-date">5日前</div>
+        <div class="log-item">
+          <div class="log-pip"></div>
+          <div class="log-text">
+            <div class="log-name">マンガ5冊（¥3,200）を我慢</div>
+            <div class="log-date">5日前</div>
+          </div>
+          <div class="log-amt">+¥3,200</div>
         </div>
-        <div class="log-amt plus">+¥3,200</div>
-      </div>
-      <div class="log-item">
-        <div class="log-pip win"></div>
-        <div class="log-text">
-          <div class="log-name">ゲーム（¥7,000）を我慢</div>
-          <div class="log-date">先週 · 72時間後に気づいた</div>
+        <div class="log-item">
+          <div class="log-pip"></div>
+          <div class="log-text">
+            <div class="log-name">ゲーム（¥7,000）を我慢</div>
+            <div class="log-date">先週 · 72時間後に気づいた</div>
+          </div>
+          <div class="log-amt">+¥7,000</div>
         </div>
-        <div class="log-amt plus">+¥7,000</div>
       </div>
-    </div>
-
-  </div>
-    <div class="tab-bar"><div class="tab active"><div class="tab-dot"></div>ホーム</div><div class="tab "><div class="tab-dot"></div>登録</div><div class="tab "><div class="tab-dot"></div>待機中</div></div>
     </div>
   </div>
 
-  <div class="phone-col">
-    <div class="phone-label">登録</div>
-    <div class="phone">
-    <div class="status-bar">
-      <span class="status-time">9:41</span>
-      <span style="font-family:var(--mono);font-size:11px;color:var(--text-3);letter-spacing:0.15em">PAUSE</span>
-      <span style="font-family:var(--mono);font-size:12px;color:var(--text-2)">●●●</span>
-    </div>
-    <div class="page" style="display:flex;" id="page-pause">
-
-    <div class="reg-header">
-      <div class="page" style="display:flex;">一呼吸おこう</div>
-      <div class="page" style="display:flex;">本当に必要か、<br>少し時間をおいて考えよう。</div>
+  <!-- ━━━ REGISTER ━━━ -->
+  <div class="page" id="page-pause">
+    <div style="padding:16px 24px 18px">
+      <div class="page-title">一呼吸おこう</div>
+      <div class="page-sub">本当に必要か、<br>少し時間をおいて考えよう。</div>
     </div>
     <hr class="divider">
 
-    <div class="form-block" style="padding-top:18px">
+    <div style="padding:18px 24px 0">
       <div class="field">
         <div class="field-label">何を買おうとしている？</div>
-        <input type="text" placeholder="例：ワイヤレスイヤホン" />
+        <input type="text" id="input-name" placeholder="例：ワイヤレスイヤホン" />
       </div>
       <div class="field">
         <div class="field-label">いくら？</div>
-        <input type="text" placeholder="¥0" />
+        <input type="number" id="input-price" placeholder="0" />
       </div>
       <div class="field">
         <div class="field-label">何時間後に確認する？</div>
         <div class="timer-grid">
-          <div class="timer-opt" onclick="selectTimer(this)">1時間</div>
-          <div class="timer-opt sel" onclick="selectTimer(this)">24時間</div>
-          <div class="timer-opt" onclick="selectTimer(this)">72時間</div>
+          <div class="timer-opt" onclick="selectTimer(this)" data-hours="1">1時間</div>
+          <div class="timer-opt sel" onclick="selectTimer(this)" data-hours="24">24時間</div>
+          <div class="timer-opt" onclick="selectTimer(this)" data-hours="72">72時間</div>
         </div>
       </div>
     </div>
     <hr class="divider">
 
-    <div class="emotion-block" style="padding-top:16px">
+    <div style="padding:16px 24px 0">
       <div class="eyebrow" style="margin-bottom:12px">今の気分は？</div>
       <div class="emotion-row">
         <div class="emotion-tag peach" onclick="toggleEmotion(this)">😤 ストレス</div>
@@ -509,9 +278,9 @@
         <div class="emotion-tag lav"   onclick="toggleEmotion(this)">🌀 なんとなく</div>
       </div>
     </div>
-    <hr class="divider">
+    <hr class="divider" style="margin-top:16px">
 
-    <div class="check-block" style="padding-top:16px">
+    <div style="padding:16px 24px 0">
       <div class="eyebrow" style="margin-bottom:10px">自問自答チェック</div>
       <div class="check-item" onclick="toggleCheck(this)">
         <div class="check-box"></div>
@@ -527,86 +296,223 @@
       </div>
     </div>
 
-    <div class="submit-section">
-      <button class="submit-btn" onclick="showPage('page-wait')">
-        クールダウン開始
-      </button>
-    </div>
-
-  </div>
-    <div class="tab-bar"><div class="tab "><div class="tab-dot"></div>ホーム</div><div class="tab active"><div class="tab-dot"></div>登録</div><div class="tab "><div class="tab-dot"></div>待機中</div></div>
+    <div class="err-msg" id="err-msg">商品名と金額を入力してください</div>
+    <div style="padding:16px 24px 24px">
+      <button class="submit-btn" onclick="submitItem()">クールダウン開始</button>
     </div>
   </div>
 
-  <div class="phone-col">
-    <div class="phone-label">待機中</div>
-    <div class="phone">
-    <div class="status-bar">
-      <span class="status-time">9:41</span>
-      <span style="font-family:var(--mono);font-size:11px;color:var(--text-3);letter-spacing:0.15em">PAUSE</span>
-      <span style="font-family:var(--mono);font-size:12px;color:var(--text-2)">●●●</span>
-    </div>
-    <div class="page" style="display:flex;" id="page-wait">
-
-    <div class="wait-header">
-      <div class="page" style="display:flex;">クールダウン中</div>
-      <div class="page" style="display:flex;">衝動が冷めるのを待とう。</div>
-    </div>
-    <hr class="divider">
-
-    <div class="wait-item-block" style="padding-top:20px">
-      <div class="wait-badge">⏸ 待機中</div>
-      <div class="wait-item-name">🎧 ワイヤレスイヤホン</div>
-      <div class="wait-item-price">¥8,980</div>
-    </div>
-    <hr class="divider">
-
-    <div class="timer-block" style="padding-top:20px">
-      <div class="timer-card">
-        <div class="timer-label">残り時間</div>
-        <div class="timer-display" id="timer-display">23:47:12</div>
-        <div class="timer-sub">24時間後に「まだ欲しい？」と確認します</div>
-      </div>
-    </div>
-
-    <div class="nudge-block">
-      <div class="nudge-label">思い出して</div>
-      <div class="nudge-text">
-        イヤホンまであと <strong>¥20,300</strong>。<br>
-        ¥8,980 我慢すれば、目標に <strong>26%</strong> 近づく。
-      </div>
-    </div>
-
-    <div class="action-section">
-      <button class="btn-ghost" onclick="showPage('page-home')">我慢できた！🎉</button>
-      <button class="btn-solid" onclick="showPage('page-home')">まだ欲しい</button>
-    </div>
-    <div class="tab-bar"><div class="tab "><div class="tab-dot"></div>ホーム</div><div class="tab "><div class="tab-dot"></div>登録</div><div class="tab active"><div class="tab-dot"></div>待機中</div></div>
-    </div>
+  <!-- ━━━ WAITING ━━━ -->
+  <div class="page" id="page-wait">
+    <div id="wait-content"></div>
   </div>
 
+  <!-- TAB BAR -->
+  <div class="tab-bar">
+    <div class="tab active" onclick="showPage('page-home')"><div class="tab-dot"></div>ホーム</div>
+    <div class="tab" onclick="showPage('page-pause')"><div class="tab-dot"></div>登録</div>
+    <div class="tab" onclick="showPage('page-wait')"><div class="tab-dot"></div>待機中</div>
+  </div>
 </div>
 
+<div class="toast" id="toast"></div>
+
 <script>
+  // ── State ──
+  const GOAL = 35000;
+  let savedTotal = 18400;
+  let waitingItems = [];
+  let selectedHours = 24;
+  let timerInterval = null;
+
+  // ── Page switching ──
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    const map = { 'page-home': 0, 'page-pause': 1, 'page-wait': 2 };
+    document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', i === map[id]));
+    if (id === 'page-wait') renderWaiting();
+    if (id === 'page-home') updateHome();
+  }
+
+  // ── Timer selection ──
+  function selectTimer(el) {
+    document.querySelectorAll('.timer-opt').forEach(t => t.classList.remove('sel'));
+    el.classList.add('sel');
+    selectedHours = parseInt(el.dataset.hours);
+  }
+
+  // ── Checkbox ──
   function toggleCheck(el) {
     el.querySelector('.check-box').classList.toggle('checked');
   }
+
+  // ── Emotion ──
   function toggleEmotion(el) {
     el.classList.toggle('active');
   }
-  function selectTimer(el) {
-    el.closest('.timer-grid').querySelectorAll('.timer-opt').forEach(t => t.classList.remove('sel'));
-    el.classList.add('sel');
+
+  // ── Submit ──
+  function submitItem() {
+    const name = document.getElementById('input-name').value.trim();
+    const price = parseInt(document.getElementById('input-price').value);
+    const errEl = document.getElementById('err-msg');
+
+    if (!name || !price || price <= 0) {
+      errEl.style.display = 'block';
+      return;
+    }
+    errEl.style.display = 'none';
+
+    const endsAt = Date.now() + selectedHours * 3600 * 1000;
+    waitingItems.unshift({ name, price, endsAt, hours: selectedHours });
+
+    // reset form
+    document.getElementById('input-name').value = '';
+    document.getElementById('input-price').value = '';
+    document.querySelectorAll('.check-box').forEach(b => b.classList.remove('checked'));
+    document.querySelectorAll('.emotion-tag').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.timer-opt').forEach((t, i) => t.classList.toggle('sel', i === 1));
+    selectedHours = 24;
+
+    updateHome();
+    showPage('page-wait');
+    showToast('クールダウン開始！一呼吸おこう 🌿');
   }
-  let secs = 23 * 3600 + 47 * 60 + 12;
-  setInterval(() => {
-    if (secs <= 0) return;
-    secs--;
-    const h = String(Math.floor(secs / 3600)).padStart(2,'0');
-    const m = String(Math.floor((secs % 3600) / 60)).padStart(2,'0');
-    const s = String(secs % 60).padStart(2,'0');
-    document.querySelectorAll('#timer-display').forEach(el => el.textContent = h+':'+m+':'+s);
-  }, 1000);
+
+  // ── Home update ──
+  function updateHome() {
+    const fmt = n => '¥' + n.toLocaleString('ja-JP');
+    document.getElementById('total-saved').textContent = fmt(savedTotal);
+    document.getElementById('waiting-count').textContent = waitingItems.length + '件';
+    const pct = Math.min(100, Math.round(savedTotal / GOAL * 100));
+    document.getElementById('goal-pct').textContent = pct + '%';
+    document.getElementById('goal-sub').textContent = fmt(savedTotal) + ' / ' + fmt(GOAL);
+    document.getElementById('progress-fill').style.width = pct + '%';
+  }
+
+  // ── Waiting page ──
+  function renderWaiting() {
+    const el = document.getElementById('wait-content');
+    if (waitingItems.length === 0) {
+      el.innerHTML = `
+        <div class="wait-empty">
+          <div class="wait-empty-icon">🌿</div>
+          <div class="wait-empty-title">待機中のアイテムなし</div>
+          <div class="wait-empty-sub">衝動を感じたら「登録」から<br>クールダウンを始めよう</div>
+        </div>`;
+      return;
+    }
+    const item = waitingItems[0];
+    const remaining = Math.max(0, item.endsAt - Date.now());
+    const h = String(Math.floor(remaining / 3600000)).padStart(2, '0');
+    const m = String(Math.floor((remaining % 3600000) / 60000)).padStart(2, '0');
+    const s = String(Math.floor((remaining % 60000) / 1000)).padStart(2, '0');
+    const goalLeft = Math.max(0, GOAL - savedTotal);
+    const pctUp = Math.round(item.price / GOAL * 100);
+
+    el.innerHTML = `
+      <div style="padding:16px 24px 18px">
+        <div class="page-title">クールダウン中</div>
+        <div class="page-sub">衝動が冷めるのを待とう。</div>
+      </div>
+      <hr class="divider">
+      <div style="padding:20px 24px">
+        <div class="wait-badge">⏸ 待機中</div>
+        <div class="wait-item-name">${item.name}</div>
+        <div class="wait-item-price">¥${item.price.toLocaleString('ja-JP')}</div>
+      </div>
+      <hr class="divider">
+      <div style="padding:20px 24px">
+        <div class="timer-card">
+          <div class="timer-label">残り時間</div>
+          <div class="timer-display" id="timer-display">${h}:${m}:${s}</div>
+          <div class="timer-sub">${item.hours}時間後に「まだ欲しい？」と確認します</div>
+        </div>
+      </div>
+      <div style="padding:0 24px 20px">
+        <div class="nudge-block">
+          <div class="nudge-label">思い出して</div>
+          <div class="nudge-text">
+            イヤホンまであと <strong>¥${goalLeft.toLocaleString('ja-JP')}</strong>。<br>
+            ¥${item.price.toLocaleString('ja-JP')} 我慢すれば、目標に <strong>${pctUp}%</strong> 近づく。
+          </div>
+        </div>
+      </div>
+      <div style="padding:0 24px 24px;display:flex;gap:10px">
+        <button class="btn-ghost" onclick="onGaman()">我慢できた！🎉</button>
+        <button class="btn-solid" onclick="onStillWant()">まだ欲しい</button>
+      </div>
+      ${waitingItems.length > 1 ? `<div style="padding:0 24px 8px;font-size:12px;color:var(--text-3)">他に${waitingItems.length - 1}件待機中</div>` : ''}
+    `;
+  }
+
+  // ── Countdown tick ──
+  function startTick() {
+    clearInterval(timerInterval);
+    timerInterval = setInterval(() => {
+      const active = document.getElementById('page-wait');
+      if (!active || !active.classList.contains('active')) return;
+      const disp = document.getElementById('timer-display');
+      if (!disp || waitingItems.length === 0) return;
+      const remaining = Math.max(0, waitingItems[0].endsAt - Date.now());
+      const h = String(Math.floor(remaining / 3600000)).padStart(2, '0');
+      const m = String(Math.floor((remaining % 3600000) / 60000)).padStart(2, '0');
+      const s = String(Math.floor((remaining % 60000) / 1000)).padStart(2, '0');
+      disp.textContent = `${h}:${m}:${s}`;
+    }, 1000);
+  }
+  startTick();
+
+  // ── Actions ──
+  function onGaman() {
+    if (waitingItems.length === 0) return;
+    const item = waitingItems.shift();
+    savedTotal += item.price;
+
+    // add to log
+    const logList = document.getElementById('log-list');
+    const newItem = document.createElement('div');
+    newItem.className = 'log-item';
+    newItem.innerHTML = `
+      <div class="log-pip"></div>
+      <div class="log-text">
+        <div class="log-name">${item.name}（¥${item.price.toLocaleString('ja-JP')}）を我慢した</div>
+        <div class="log-date">たった今</div>
+      </div>
+      <div class="log-amt">+¥${item.price.toLocaleString('ja-JP')}</div>`;
+    logList.prepend(newItem);
+
+    updateHome();
+    showToast('すごい！¥' + item.price.toLocaleString('ja-JP') + ' 我慢できた 🎉');
+    showPage('page-home');
+  }
+
+  function onStillWant() {
+    waitingItems.shift();
+    updateHome();
+    showPage('page-home');
+  }
+
+  // ── Toast ──
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  // ── Clock ──
+  function updateClock() {
+    const now = new Date();
+    document.getElementById('clock').textContent =
+      String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
+  }
+  updateClock();
+  setInterval(updateClock, 10000);
+
+  // ── Init ──
+  updateHome();
 </script>
 </body>
 </html>
