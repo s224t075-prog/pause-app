@@ -255,7 +255,7 @@
       </div>
       <div class="field">
         <div class="field-label">いくら？</div>
-        <input type="number" id="input-price" placeholder="0" />
+        <input type="number" id="input-price" placeholder="例：3000（コンマ不要）" />
       </div>
       <div class="field">
         <div class="field-label">何時間後に確認する？</div>
@@ -269,7 +269,7 @@
     <hr class="divider">
 
     <div style="padding:16px 24px 0">
-      <div class="eyebrow" style="margin-bottom:12px">今の気分は？</div>
+      <div class="eyebrow" style="margin-bottom:12px">なぜ買いたいと思ってる？</div>
       <div class="emotion-row">
         <div class="emotion-tag peach" onclick="toggleEmotion(this)">😤 ストレス</div>
         <div class="emotion-tag sky"   onclick="toggleEmotion(this)">😔 退屈</div>
@@ -311,7 +311,7 @@
   <div class="tab-bar">
     <div class="tab active" onclick="showPage('page-home')"><div class="tab-dot"></div>ホーム</div>
     <div class="tab" onclick="showPage('page-pause')"><div class="tab-dot"></div>登録</div>
-    <div class="tab" onclick="showPage('page-wait')"><div class="tab-dot"></div>待機中</div>
+    <div class="tab" onclick="showPage('page-wait')"><div class="tab-dot"></div>考え中</div>
   </div>
 </div>
 
@@ -398,7 +398,7 @@
       el.innerHTML = `
         <div class="wait-empty">
           <div class="wait-empty-icon">🌿</div>
-          <div class="wait-empty-title">待機中のアイテムなし</div>
+          <div class="wait-empty-title">考え中のアイテムなし</div>
           <div class="wait-empty-sub">衝動を感じたら「登録」から<br>クールダウンを始めよう</div>
         </div>`;
       return;
@@ -411,14 +411,28 @@
     const goalLeft = Math.max(0, GOAL - savedTotal);
     const pctUp = Math.round(item.price / GOAL * 100);
 
+    // 他のアイテムリスト
+    const otherItems = waitingItems.slice(1).map((it, i) => {
+      const rem2 = Math.max(0, it.endsAt - Date.now());
+      const h2 = String(Math.floor(rem2 / 3600000)).padStart(2,'0');
+      const m2 = String(Math.floor((rem2 % 3600000) / 60000)).padStart(2,'0');
+      return `<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);">
+        <div style="flex:1;">
+          <div style="font-size:13px;color:var(--text);">${it.name}</div>
+          <div style="font-size:11px;color:var(--text-3);margin-top:2px;">¥${it.price.toLocaleString('ja-JP')} · 残り${h2}:${m2}</div>
+        </div>
+        <button onclick="waitingItems.splice(${i+1},1);updateHome();renderWaiting();" style="font-size:11px;color:var(--text-3);background:none;border:none;cursor:pointer;">取消</button>
+      </div>`;
+    }).join('');
+
     el.innerHTML = `
       <div style="padding:16px 24px 18px">
-        <div class="page-title">クールダウン中</div>
+        <div class="page-title">考え中リスト</div>
         <div class="page-sub">衝動が冷めるのを待とう。</div>
       </div>
       <hr class="divider">
       <div style="padding:20px 24px">
-        <div class="wait-badge">⏸ 待機中</div>
+        <div class="wait-badge">⏸ クールダウン中</div>
         <div class="wait-item-name">${item.name}</div>
         <div class="wait-item-price">¥${item.price.toLocaleString('ja-JP')}</div>
       </div>
@@ -443,7 +457,11 @@
         <button class="btn-ghost" onclick="onGaman()">我慢できた！🎉</button>
         <button class="btn-solid" onclick="onStillWant()">まだ欲しい</button>
       </div>
-      ${waitingItems.length > 1 ? `<div style="padding:0 24px 8px;font-size:12px;color:var(--text-3)">他に${waitingItems.length - 1}件待機中</div>` : ''}
+      ${waitingItems.length > 1 ? `
+      <div style="padding:0 24px 8px;">
+        <div style="font-size:11px;color:var(--text-3);letter-spacing:0.08em;text-transform:uppercase;font-family:var(--mono);margin-bottom:8px;">他に考え中 ${waitingItems.length - 1}件</div>
+        ${otherItems}
+      </div>` : ''}
     `;
   }
 
