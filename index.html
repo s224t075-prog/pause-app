@@ -529,6 +529,56 @@
   updateClock();
   setInterval(updateClock, 10000);
 
+  // ── Sub item detail ──
+  function showSubItem(idx) {
+    const item = waitingItems[idx];
+    if (!item) return;
+    const goalLeft = Math.max(0, GOAL - savedTotal);
+    const pctUp = Math.round(item.price / GOAL * 100);
+    const remaining = Math.max(0, item.endsAt - Date.now());
+    const h = String(Math.floor(remaining / 3600000)).padStart(2,'0');
+    const m = String(Math.floor((remaining % 3600000) / 60000)).padStart(2,'0');
+    const s = String(Math.floor((remaining % 60000) / 1000)).padStart(2,'0');
+
+    const overlay = document.createElement('div');
+    overlay.id = 'sub-overlay';
+    overlay.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;background:var(--bg);z-index:100;overflow-y:auto;display:flex;flex-direction:column;';
+    overlay.innerHTML = `
+      <div style="padding:14px 24px 10px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border);flex-shrink:0;">
+        <button onclick="document.getElementById('sub-overlay').remove()" style="background:none;border:none;cursor:pointer;font-size:18px;color:var(--text-2);padding:0;">‹</button>
+        <span style="font-family:var(--mono);font-size:11px;color:var(--text-3);letter-spacing:0.15em">PAUSE</span>
+      </div>
+      <div style="padding:20px 24px 18px;">
+        <div class="wait-badge">⏸ クールダウン中</div>
+        <div class="wait-item-name">${item.name}</div>
+        <div class="wait-item-price">¥${item.price.toLocaleString('ja-JP')}</div>
+      </div>
+      <hr class="divider">
+      <div style="padding:20px 24px;">
+        <div class="timer-card">
+          <div class="timer-label">残り時間</div>
+          <div class="timer-display">${h}:${m}:${s}</div>
+          <div class="timer-sub">${item.hours}時間後に「まだ欲しい？」と確認します</div>
+        </div>
+      </div>
+      <div style="padding:0 24px 20px;">
+        <div class="nudge-block">
+          <div class="nudge-label">思い出して</div>
+          <div class="nudge-text">イヤホンまであと <strong>¥${goalLeft.toLocaleString('ja-JP')}</strong>。<br>¥${item.price.toLocaleString('ja-JP')} 我慢すれば、目標に <strong>${pctUp}%</strong> 近づく。</div>
+        </div>
+      </div>
+      <div style="padding:0 24px 24px;display:flex;gap:10px;">
+        <button class="btn-ghost" onclick="waitingItems.splice(${idx},1);updateHome();document.getElementById('sub-overlay').remove();renderWaiting();">我慢できた！🎉</button>
+        <button class="btn-solid" onclick="waitingItems.splice(${idx},1);updateHome();document.getElementById('sub-overlay').remove();renderWaiting();">まだ欲しい</button>
+      </div>
+    `;
+
+    // phoneの中に追加
+    const phone = document.querySelector('.phone');
+    phone.style.position = 'relative';
+    phone.appendChild(overlay);
+  }
+
   // ── Init ──
   updateHome();
 </script>
